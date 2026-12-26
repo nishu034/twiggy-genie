@@ -215,9 +215,13 @@ python scripts/run_evaluations.py
 
 ## 14. Deployment
 
-- **Frontend (Vercel)**: Root directory `frontend/`, build command `npm run build`, output directory `dist`, env var `VITE_API_BASE_URL=https://<your-backend-url>`.
-- **Backend + MCP (Render / Railway)**: Use the included `Dockerfile`. Configure `DATABASE_URL` (Neon / Supabase PostgreSQL), `JWT_SECRET_KEY`, `CORS_ORIGINS`, and optionally `GEMINI_API_KEY`.
-- Not deployed to a live cloud host in this session.
+- **GitHub Repository**: https://github.com/nishu034/twiggy-genie
+- **Frontend (Vercel — LIVE)**: https://twiggy-genie-beryl-phi.vercel.app
+  - Root directory: `frontend/`, build command: `npm run build`, output directory: `dist`
+  - Environment variable: `VITE_API_BASE_URL=https://<your-render-backend-url>` (redeploy after setting)
+- **Backend + Remote MCP + PostgreSQL (Render Blueprint)**: [Deploy to Render](https://render.com/deploy?repo=https://github.com/nishu034/twiggy-genie)
+  - Uses `render.yaml` and `Dockerfile`, auto-generates `JWT_SECRET_KEY`, pre-configures `CORS_ORIGINS` for the Vercel URL, runs `alembic upgrade head`, seeds all 120 restaurants / 3,000 dishes, and serves `/mcp`.
+  - Optional env var: `GEMINI_API_KEY` to enable live Gemini tool calling (otherwise runs in `local_deterministic_mcp` mode).
 
 ## 15. Known Limitations
 
