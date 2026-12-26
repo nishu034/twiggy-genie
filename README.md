@@ -213,15 +213,19 @@ python scripts/run_evaluations.py
   - Estimated AI API cost: `$0.0` (local deterministic provider)
   - Machine-readable report: `evaluations/reports/latest_report.json`
 
-## 14. Deployment
+## 14. Deployment (LIVE)
 
 - **GitHub Repository**: https://github.com/nishu034/twiggy-genie
 - **Frontend (Vercel — LIVE)**: https://twiggy-genie-beryl-phi.vercel.app
   - Root directory: `frontend/`, build command: `npm run build`, output directory: `dist`
-  - Environment variable: `VITE_API_BASE_URL=https://<your-render-backend-url>` (redeploy after setting)
-- **Backend + Remote MCP + PostgreSQL (Render Blueprint)**: [Deploy to Render](https://render.com/deploy?repo=https://github.com/nishu034/twiggy-genie)
-  - Uses `render.yaml` and `Dockerfile`, auto-generates `JWT_SECRET_KEY`, pre-configures `CORS_ORIGINS` for the Vercel URL, runs `alembic upgrade head`, seeds all 120 restaurants / 3,000 dishes, and serves `/mcp`.
-  - Optional env var: `GEMINI_API_KEY` to enable live Gemini tool calling (otherwise runs in `local_deterministic_mcp` mode).
+  - Environment variable: `VITE_API_BASE_URL=https://twiggy-genie-api-ygmo.onrender.com`
+- **Backend + Remote MCP (Render — LIVE)**: https://twiggy-genie-api-ygmo.onrender.com
+  - Health: https://twiggy-genie-api-ygmo.onrender.com/health (`120` restaurants, `3,000` dishes)
+  - API Docs: https://twiggy-genie-api-ygmo.onrender.com/docs
+  - Remote MCP (`POST`): `https://twiggy-genie-api-ygmo.onrender.com/mcp`
+  - Eval Token (`POST`): `https://twiggy-genie-api-ygmo.onrender.com/api/eval/token`
+- **Database (Render PostgreSQL 18.7 — Available)**: `twiggy-genie-db` (managed via `render.yaml`)
+- *(Optional)* Set `GEMINI_API_KEY` on Render to switch from `local_deterministic_mcp` mode to live Gemini function calling.
 
 ## 15. Known Limitations
 
