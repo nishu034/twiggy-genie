@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: twiggy-postgres
+    environment:
+      POSTGRES_USER: twiggy
+      POSTGRES_PASSWORD: twiggy_dev_password
+      POSTGRES_DB: twiggy_genie
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twiggy -d twiggy_genie"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: twiggy-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://twiggy:twiggy_dev_password@postgres:5432/twiggy_genie
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-replace-me-with-strong-random-secret}
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      AI_PROVIDER: ${AI_PROVIDER:-auto}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      SIMULATOR_ENABLED: "true"
+      SIMULATOR_INTERVAL_SECONDS: "15"
+      DATASET_DIR: /app/data
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

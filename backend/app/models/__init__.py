@@ -1,0 +1,31 @@
+from app.models.entities import (
+    Cart,
+    CartItem,
+    Conversation,
+    Dish,
+    Message,
+    Order,
+    OrderItem,
+    OrderPreview,
+    OrderStatusHistory,
+    Restaurant,
+    User,
+    UserPreference,
+    UserProfile,
+)
+
+__all__ = [
+    "User",
+    "UserProfile",
+    "UserPreference",
+    "Restaurant",
+    "Dish",
+    "Cart",
+    "CartItem",
+    "OrderPreview",
+    "Order",
+    "OrderItem",
+    "OrderStatusHistory",
+    "Conversation",
+    "Message",
+]
